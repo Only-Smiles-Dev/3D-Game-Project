@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://m4sffmyju7fq"]
+
+[ext_resource type="PackedScene" uid="uid://bpia0pytl6gf5" path="res://Camera/Camera.tscn" id="1_12lyq"]
+[ext_resource type="Script" path="res://Player/Player.gd" id="1_fk5bl"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5g1t3"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7goxj"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_fk5bl")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Model_Visuals" type="CSGMesh3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_5g1t3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_7goxj")
+
+[node name="Camera Anchor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="Camera3D" parent="Camera Anchor" instance=ExtResource("1_12lyq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 4)

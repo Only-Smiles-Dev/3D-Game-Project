@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bpia0pytl6gf5"]
+
+[ext_resource type="Script" path="res://Camera/Camera_Movement.gd" id="1_dcqta"]
+
+[node name="Camera3D" type="Camera3D"]
+script = ExtResource("1_dcqta")
